@@ -27,6 +27,23 @@ export class AuthService {
     return localStorage.getItem(this.tokenKey);
   }
 
+  getUserEmail(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+
+    try {
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+      const payload = JSON.parse(new TextDecoder().decode(bytes));
+      // The server stores the user's email in the "name" claim.
+      return payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name']
+        ?? payload['name']
+        ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   init(): void {
     if (this.isAuthenticated())
       this.setAuthStatus(true);
