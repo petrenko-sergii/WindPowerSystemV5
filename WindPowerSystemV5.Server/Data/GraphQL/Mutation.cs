@@ -63,7 +63,7 @@ public class Mutation
     /// </summary>
     [Serial]
     [Authorize(Roles = ["Administrator"])]
-    public async Task DeleteCity(
+    public async Task<bool> DeleteCity(
         [Service] ApplicationDbContext context, int id)
     {
         var city = await context.Cities
@@ -74,7 +74,10 @@ public class Mutation
         {
             context.Cities.Remove(city);
             await context.SaveChangesAsync();
+            return true;
         }
+
+        return false;
     }
 
     /// <summary>
@@ -127,7 +130,7 @@ public class Mutation
     /// </summary>
     [Serial]
     [Authorize(Roles = ["Administrator"])]
-    public async Task DeleteCountry(
+    public async Task<bool> DeleteCountry(
         [Service] ApplicationDbContext context, int id)
     {
         var country = await context.Countries
@@ -138,7 +141,10 @@ public class Mutation
         {
             context.Countries.Remove(country);
             await context.SaveChangesAsync();
+            return true;
         }
+
+        return false;
     }
 
     /// <summary>
