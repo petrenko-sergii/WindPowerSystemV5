@@ -27,6 +27,9 @@
       Health Check
     </a>
     <span class="separator"></span>
+    <span *ngIf="isLoggedIn && userEmail" class="user-email">
+      Logged as "{{ userEmail }}"
+    </span>
     <a *ngIf="!isLoggedIn" mat-flat-button color="primary"
        [routerLink]="['/login']">
       Login

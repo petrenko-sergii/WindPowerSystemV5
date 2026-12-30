@@ -11,6 +11,7 @@ import { AuthService } from '../auth/auth.service';
 export class NavMenuComponent implements OnInit, OnDestroy {
   private destroySubject = new Subject();
   isLoggedIn: boolean = false;
+  userEmail: string | null = null;
 
   constructor(private authService: AuthService,
     private router: Router) {
@@ -19,6 +20,7 @@ export class NavMenuComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroySubject))
       .subscribe(result => {
         this.isLoggedIn = result;
+        this.userEmail = result ? this.authService.getUserEmail() : null;
       })
   }
 
@@ -29,6 +31,7 @@ export class NavMenuComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.isLoggedIn = this.authService.isAuthenticated();
+    this.userEmail = this.isLoggedIn ? this.authService.getUserEmail() : null;
   }
 
   ngOnDestroy() {
