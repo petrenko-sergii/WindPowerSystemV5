@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Learning project (follows De Sanctis, *ASP.NET Core 8 and Angular*): ASP.NET Core 8 backend + Angular 17 SPA, using several databases at once. Solution: `WindPowerSystemV5.sln`.
 
-- `WindPowerSystemV5.Server` – ASP.NET Core 8 API (also hosts the SPA via `Microsoft.AspNetCore.SpaProxy`)
+- `WindPowerSystemV5.Server` – ASP.NET Core 10 API (also hosts the SPA via `Microsoft.AspNetCore.SpaProxy`)
 - `WindPowerSystemV5.Server.Tests` – xUnit + NSubstitute, EF Core InMemory
 - `windpowersystemv5.client` – Angular 17 (NgModule-based, Angular Material, Karma/Jasmine)
 - `terraform/` – Azure infra; `docs/WPS.postman_collection.json` – API collection

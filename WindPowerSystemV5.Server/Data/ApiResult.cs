@@ -79,7 +79,7 @@ public class ApiResult<T>
 
 #if DEBUG
         // retrieve the SQL query (for debug purposes)
-        var sql = source.ToParametrizedSql();
+        var sql = source.ToQueryString();
 #endif
 
         var data = await source.ToListAsync();

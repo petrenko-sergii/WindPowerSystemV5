@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.Text.Json;
 using Anthropic;
 using Anthropic.Models.Messages;
-using WindPowerSystemV5.Server.Config;
 using WindPowerSystemV5.Server.Data.DTOs;
 using WindPowerSystemV5.Server.Services.Interfaces;
 using WindPowerSystemV5.Server.Utils.Exceptions;

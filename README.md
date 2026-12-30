@@ -1,6 +1,6 @@
 # WindPowerSystemV5
 
-WindPowerSystemV5 is a test web application developed as a learning project to explore integration between **ASP.NET Core 8, Angular 17, Entity Framework Core and databases: MSSQL Server and NoSQL: Azure Cosmos DB, MongoDB**.
+WindPowerSystemV5 is a test web application developed as a learning project to explore integration between **ASP.NET Core 10, Angular 17, Entity Framework Core and databases: MSSQL Server and NoSQL: Azure Cosmos DB, MongoDB**.
 
 The project supports both **REST and GraphQL** approaches for backend–frontend communication.
 
